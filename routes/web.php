@@ -1,24 +1,15 @@
 <?php
 
-use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProductController;
 
-Route::view("/", "welcome");
-Route::get("/home", [PageController::class, 'home']);
-Route::get('/', function () {
-    return view('welcome');
-});
 
-// Route::get('/contact', function () {
-//     return "quizada@clsu2.edu.ph";
-// });
+Route::view('/', 'home')->name('home');
+Route::view('/about', 'about')->name('about');
+Route::view('/contact', 'contact')->name('contact');
 
-// Route::get('/about', function () {
-//     return "BSIT student at Central Luzon State University";
-// });
-
-//Route::get('/hello', [PageController::class,'index']);
-Route::get('/home', [PageController::class,'home'])->name('home');
-Route::get('/about', [PageController::class,'about'])->name('about');
-Route::get('/contact', [PageController::class,'contact'])->name('contact');
+Route::resource('users', UserController::class);
+Route::resource('products', ProductController::class);
 
